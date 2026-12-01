@@ -1,0 +1,16 @@
+{
+  "elapsed_seconds": 401.6822579999998,
+  "epochs_completed": 95,
+  "best_epoch": 77,
+  "validation": {
+    "accuracy": 0.9845201373100281,
+    "loss": 0.04412849619984627
+  },
+  "parameters": 13867,
+  "test_evaluated": false,
+  "validation_before_bn_recalibration": {
+    "accuracy": 0.9504643678665161,
+    "loss": 0.13010576367378235
+  },
+  "batchnorm_recalibrated": true
+}

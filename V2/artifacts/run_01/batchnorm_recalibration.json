@@ -1,0 +1,15 @@
+{
+  "original_validation": {
+    "accuracy": 0.9504643678665161,
+    "loss": 0.13010576367378235
+  },
+  "recalibrated_validation": {
+    "accuracy": 0.9845201373100281,
+    "loss": 0.04412849619984627
+  },
+  "selected_recalibrated": true,
+  "statistics_source": "unaugmented training images only",
+  "gradient_updates": 0,
+  "selection": "validation loss only",
+  "test_evaluated": false
+}

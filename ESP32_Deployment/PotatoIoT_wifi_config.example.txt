@@ -1,0 +1,5 @@
+// Copy this file as PotatoIoT_wifi_config.h into both sketch folders:
+// PotatoIoT_CAM/ and PotatoIoT_ESP32/. Local credential files are ignored by Git.
+#pragma once
+static constexpr const char* PotatoIoT_wifi_ssid = "YOUR_WIFI_SSID";
+static constexpr const char* PotatoIoT_wifi_password = "YOUR_WIFI_PASSWORD";

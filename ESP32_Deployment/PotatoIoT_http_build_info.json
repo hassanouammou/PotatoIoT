@@ -1,0 +1,42 @@
+{
+  "project": "PotatoIoT",
+  "transport": "Wi-Fi HTTP; camera and radio run sequentially",
+  "model_sha256": "72c2fea13747e5f31b414306c7ecd260d035b57df2877f2a649f8fef92456e03",
+  "model_unchanged": true,
+  "s3": {
+    "build": "SUCCESS",
+    "flash_bytes": 1191696,
+    "static_ram_bytes": 53820,
+    "uploaded": true,
+    "flash_verified": true,
+    "binary_sha256": "b57e3151f26a49fbfef23e04a9ec593d4362f4296f256dfc88cfbfd2fe91ef2d",
+    "last_reported_url": "http://10.29.152.106/",
+    "http_verified": true,
+    "network_status": "Connected; status and matching real camera JPEG retrieved"
+  },
+  "camera": {
+    "build": "SUCCESS",
+    "flash_bytes": 1236707,
+    "static_ram_bytes": 65516,
+    "uploaded": true,
+    "binary_sha256": "61667eb9b6f4eb01f012b3a67e9f49696b9b155c9ed4b0c879c12e1ad2a464ef",
+    "upload_blocker": "None; COM7 upload completed and flash hash verified",
+    "flash_verified": true
+  },
+  "host_tests": {
+    "dashboard_state": "PASS",
+    "frontend": "PASS"
+  },
+  "hardware_photo_received": true,
+  "guide": "ESP32_Deployment/WIFI_CAMERA.md",
+  "hardware_evidence": {
+    "accepted": 1,
+    "source": "camera",
+    "rejected": 0,
+    "sequence": 1,
+    "inference_ms": 165.422,
+    "version": 1,
+    "image": "ESP32_Deployment\\received_photos\\PotatoIoT_CAM_279337265_1.jpg"
+  },
+  "manual_capture_verified": true
+}

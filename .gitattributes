@@ -1,0 +1,6 @@
+# Preserve serialized models and checkpoints byte-for-byte.
+*.tflite binary
+*.keras binary
+*.pb binary
+*.index binary
+variables.data-* binary

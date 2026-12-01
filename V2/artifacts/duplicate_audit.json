@@ -1,0 +1,32 @@
+{
+  "input_images": 2152,
+  "retained_images": 2151,
+  "excluded_images": 1,
+  "matches": [
+    {
+      "a": "dataset/Early_Blight/5aee3e9f-0469-42e7-8ae7-56f7a1900fd5___RS_Early.B 9091.JPG",
+      "b": "dataset/Early_Blight/bc378ba0-533d-42db-a8b2-82decc73f4d5___RS_Early.B 9092.JPG",
+      "kind": "perceptual_near"
+    }
+  ],
+  "counts": {
+    "train": {
+      "Healthy": 106,
+      "Early_Blight": 699,
+      "Late_Blight": 700
+    },
+    "validation": {
+      "Healthy": 23,
+      "Early_Blight": 150,
+      "Late_Blight": 150
+    },
+    "test": {
+      "Healthy": 23,
+      "Early_Blight": 150,
+      "Late_Blight": 150
+    },
+    "excluded_duplicate": {
+      "Early_Blight": 1
+    }
+  }
+}

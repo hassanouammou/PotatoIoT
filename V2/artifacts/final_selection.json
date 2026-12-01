@@ -1,0 +1,11 @@
+{
+  "run": "run_01",
+  "selection_basis": "validation loss only; candidate fixed before test access",
+  "validation": {
+    "accuracy": 0.9845201373100281,
+    "loss": 0.04412849619984627
+  },
+  "keras_sha256": "03507d6b00b7d1d9c347e166092e17e96d60a4c1a7d6762780909fb042d7e42c",
+  "int8_sha256": "72c2fea13747e5f31b414306c7ecd260d035b57df2877f2a649f8fef92456e03",
+  "split_sha256": "ac63868cfdd97ee1fdfd5a04cede98ee561b865f93676544e7096ef94a516831"
+}

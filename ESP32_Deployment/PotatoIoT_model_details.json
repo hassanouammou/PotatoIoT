@@ -1,0 +1,91 @@
+{
+  "project": "PotatoIoT",
+  "source": "V2/artifacts/run_01/PotatoIoT_V2_int8.tflite",
+  "model_size_bytes": 33272,
+  "model_size_kib": 32.4921875,
+  "model_sha256": "72c2fea13747e5f31b414306c7ecd260d035b57df2877f2a649f8fef92456e03",
+  "tflite_schema_version": 3,
+  "tensorflow_inspection_version": "2.16.2",
+  "input": {
+    "name": "serving_default_rgb:0",
+    "shape": [
+      1,
+      64,
+      64,
+      3
+    ],
+    "dtype": "int8",
+    "scale": 0.0038638983387500048,
+    "zero_point": -128,
+    "scales": [
+      0.0038638983387500048
+    ],
+    "zero_points": [
+      -128
+    ],
+    "quantized_dimension": 0
+  },
+  "output": {
+    "name": "StatefulPartitionedCall_1:0",
+    "shape": [
+      1,
+      3
+    ],
+    "dtype": "int8",
+    "scale": 0.00390625,
+    "zero_point": -128,
+    "scales": [
+      0.00390625
+    ],
+    "zero_points": [
+      -128
+    ],
+    "quantized_dimension": 0
+  },
+  "class_order": [
+    "Healthy",
+    "Early Blight",
+    "Late Blight"
+  ],
+  "operators": [
+    {
+      "name": "CONV_2D",
+      "version": 3,
+      "count": 6
+    },
+    {
+      "name": "DEPTHWISE_CONV_2D",
+      "version": 3,
+      "count": 5
+    },
+    {
+      "name": "FULLY_CONNECTED",
+      "version": 4,
+      "count": 1
+    },
+    {
+      "name": "MEAN",
+      "version": 2,
+      "count": 1
+    },
+    {
+      "name": "SOFTMAX",
+      "version": 2,
+      "count": 1
+    }
+  ],
+  "tensor_dtype_counts": {
+    "int8": 27,
+    "int32": 16
+  },
+  "all_tensors_integer": true,
+  "header": "ESP32_Deployment/PotatoIoT_model.h",
+  "header_size_bytes": 214164,
+  "array_alignment_bytes": 16,
+  "array_symbol": "PotatoIoT_model",
+  "length_symbol": "PotatoIoT_model_len",
+  "header_bytes_match_model": true,
+  "original_model_and_training_files_unchanged": true,
+  "firmware_implemented": false,
+  "esp32_execution_verified": false
+}

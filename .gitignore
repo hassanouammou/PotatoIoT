@@ -1,0 +1,24 @@
+# PotatoIoT local Wi-Fi credentials.
+ESP32_Deployment/PotatoIoT_ESP32/PotatoIoT_wifi_config.h
+ESP32_Deployment/PotatoIoT_CAM/PotatoIoT_wifi_config.h
+
+# Local environments, datasets and build products.
+/.venv/
+/dataset/
+/.arduino-build*/
+__pycache__/
+*.py[cod]
+*.exe
+*.o
+*.a
+*.elf
+*.log
+*.pid
+*.signal
+
+# Local camera captures, historical backups and machine-specific sessions.
+/ESP32_Deployment/received_photos/
+/ESP32_Deployment/backups/
+/ESP32_Deployment/PotatoIoT_debug_session.json
+/ESP32_Deployment/*_build_info.json
+!/ESP32_Deployment/PotatoIoT_http_build_info.json

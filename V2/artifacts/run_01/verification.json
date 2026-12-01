@@ -1,0 +1,9 @@
+{
+  "calibration_images": 300,
+  "calibration_training_only": true,
+  "split_and_model_checksums_match_final_selection": true,
+  "strict_50000_byte_budget_passed": true,
+  "all_tflite_tensors_integer": true,
+  "plots_exist": true,
+  "esp32_deployment_started": false
+}

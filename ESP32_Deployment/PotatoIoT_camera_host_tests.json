@@ -1,0 +1,118 @@
+{
+  "protocol_cpp_tests": "PASS",
+  "resize_quantization_cases": [
+    {
+      "case": "class_0_original",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_0_odd_crop",
+      "shape": [
+        215,
+        231,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_0_QVGA",
+      "shape": [
+        240,
+        320,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_1_original",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_1_odd_crop",
+      "shape": [
+        215,
+        231,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_1_QVGA",
+      "shape": [
+        240,
+        320,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_2_original",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_2_odd_crop",
+      "shape": [
+        215,
+        231,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "class_2_QVGA",
+      "shape": [
+        240,
+        320,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "single_pixel",
+      "shape": [
+        1,
+        1,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    },
+    {
+      "case": "small_crop",
+      "shape": [
+        7,
+        9,
+        3
+      ],
+      "different_values": 0,
+      "max_int8_delta": 0
+    }
+  ],
+  "all_max_deltas_at_most_one_lsb": true,
+  "jpeg_decoder_equivalence": "Not asserted: Espressif JPEG and TensorFlow/libjpeg may produce different decoded RGB pixels.",
+  "camera_hardware_test": "Pending upload and live CAM frames"
+}

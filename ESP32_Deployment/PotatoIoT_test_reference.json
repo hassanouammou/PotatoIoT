@@ -1,0 +1,40 @@
+{
+  "project": "PotatoIoT",
+  "selection_rule": "First test entry in frozen manifest, chosen before inference",
+  "source_image": "dataset/Healthy/0be9d721-82f5-42c3-b535-7494afe01dbe___RS_HL 1814.JPG",
+  "source_sha256": "ad7859ad619e22ca6adaf7ca4b83a1c3130f5270dab3ac3c71e7c1f3fab1d71b",
+  "split": "test",
+  "split_sha256": "ac63868cfdd97ee1fdfd5a04cede98ee561b865f93676544e7096ef94a516831",
+  "model_sha256": "72c2fea13747e5f31b414306c7ecd260d035b57df2877f2a649f8fef92456e03",
+  "class_order_from_training_manifest": [
+    "Healthy",
+    "Early_Blight",
+    "Late_Blight"
+  ],
+  "true_index": 0,
+  "true_class": "Healthy",
+  "desktop_predicted_index": 0,
+  "desktop_predicted_class": "Healthy",
+  "desktop_raw_int8_output": [
+    127,
+    -128,
+    -128
+  ],
+  "desktop_probabilities": [
+    0.99609375,
+    0.0,
+    0.0
+  ],
+  "desktop_interpreter": "TensorFlow 2.16.2 TFLite BUILTIN_REF (no delegates)",
+  "preprocessing": "TensorFlow decode_jpeg RGB; bilinear resize 64x64; float32 /255; no augmentation",
+  "quantization": "clip(np.rint(normalized / input_scale + input_zero_point), -128, 127).astype(int8)",
+  "input_scale": 0.0038638983387500048,
+  "input_zero_point": -128,
+  "output_scale": 0.00390625,
+  "output_zero_point": -128,
+  "input_bytes": 12288,
+  "input_sha256": "d87c6556ac732ffbbfcc3d5be549bc47b2f365c46033a0c6eff00dd4678b73d1",
+  "header_roundtrip_matches": true,
+  "original_model_and_training_files_unchanged": true,
+  "esp32_comparison": "Pending device execution; sketch prints measured comparison at runtime."
+}
