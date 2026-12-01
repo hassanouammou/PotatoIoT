@@ -5,7 +5,11 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
-    html = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    web = ROOT / "web"
+    html = (web / "dashboard.html").read_text(encoding="utf-8")
+    html = html.replace("<!-- PotatoIoT_STYLE -->", (web / "dashboard.css").read_text(encoding="utf-8"))
+    html = html.replace("<!-- PotatoIoT_SCRIPT -->", (web / "dashboard.js").read_text(encoding="utf-8"))
+    (web / "index.html").write_text(html, encoding="utf-8")
     assert ')PotatoIoTHTML"' not in html
     target = ROOT / "PotatoIoT_ESP32/PotatoIoT_web_page.h"
     target.write_text('// PotatoIoT: generated from web/index.html.\n#pragma once\n'

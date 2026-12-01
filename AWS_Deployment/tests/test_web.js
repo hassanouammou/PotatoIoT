@@ -1,0 +1,53 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.join(__dirname,'..','web');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const script=fs.readFileSync(path.join(root,'dashboard.js'),'utf8');
+const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(ids.length,new Set(ids).size,'IDs must be unique');
+const nodes=Object.fromEntries(ids.map(id=>[id,{textContent:'',style:{},hidden:false,addEventListener(){}}]));
+const images=[];
+const context=vm.createContext({document:{getElementById(id){assert.ok(nodes[id],'Missing HTML node '+id);return nodes[id];}},
+  window:{PotatoIoTConfig:{apiUrl:'https://example.test/api/dashboard'}},
+  Image:class{constructor(){images.push(this);}},setTimeout(){return 1;},clearTimeout(){},setInterval(){},
+  AbortController,fetch(){return new Promise(()=>{});},console});
+vm.runInContext(script,context);
+const run=s=>vm.runInContext(s,context);
+run(`payload={server_time_ms:Date.now(),history:[],photos:[],latest:{received_at_ms:Date.now(),uptime_ms:120000,soil:{available:true,raw:105,digital:0,calibrated:false,percent:null},system:{free_heap:180000,wifi_rssi:-40},vision:{source:'camera',age_ms:1000,rejected:0}}};apiAvailable=true;fetchedAt=Date.now();renderTelemetry(payload);`);
+assert.equal(nodes.soilPercent.textContent,'—','Uncalibrated ADC is not a percentage');
+assert.equal(nodes.soilSamples.textContent,0);
+assert.equal(nodes.deviceState.textContent,'Connecté');
+run(`payload.latest.soil.calibrated=true;payload.latest.soil.percent=42;renderTelemetry(payload);`);
+assert.match(nodes.soilPercent.textContent,/42/);
+run(`payload.latest.received_at_ms-=60000;updateAges();`);
+assert.equal(nodes.deviceState.textContent,'Hors ligne');
+assert.equal(nodes.captureButton.disabled,true,'Remote capture disabled while S3 is offline');
+assert.equal(nodes.importButton.disabled,true,'Remote import disabled while S3 is offline');
+run(`payload.latest.received_at_ms=cloudNow();payload.latest.camera_ready=true;apiAvailable=true;updateControls();`);
+assert.equal(nodes.captureButton.disabled,false);
+assert.equal(nodes.importButton.disabled,false);
+run(`payload.latest.camera_ready=false;updateControls();`);
+assert.equal(nodes.captureButton.disabled,true,'Capture requires the CAM, import only requires the S3');
+assert.equal(nodes.importButton.disabled,false);
+run(`pendingRequest={request_id:'pending',issued_at:cloudNow()/1000};updateControls();`);
+assert.equal(nodes.importButton.disabled,true,'Only one pending action per page');
+run(`payload.latest.remote_action={request_id:'pending',state:'complete',issued_at:cloudNow()/1000};payload.photos=[{remote_request_id:'pending'}];updateRequest();`);
+assert.equal(run('pendingRequest'),null,'Completion requires its matching archived photo');
+assert.match(nodes.actionMessage.textContent,/terminée/);
+run(`apiAvailable=false;el('connectionLabel').textContent='Connexion AWS indisponible';updateAges();`);
+assert.equal(nodes.connectionLabel.textContent,'Connexion AWS indisponible');
+run(`globalThis.fixture={photo_id:'one',url:'https://example.test/photo.jpg',predicted_index:0,probabilities:[0.99609375,0,0],sequence:1,inference_ms:145,jpeg_bytes:4000,timestamp:1};payload.photos=[fixture];showPhoto(fixture);`);
+assert.equal(nodes.photo.hidden,false); // Default test node; no src assigned until onload.
+assert.equal(nodes.photo.src,undefined);
+run(`payload.photos=[{...fixture,photo_id:'two'}];`);
+images[0].onload();
+assert.equal(nodes.photo.src,undefined,'A stale download must not overwrite a newer result');
+run(`payload.photos=[fixture];showPhoto(fixture);`);
+images[1].onload();
+assert.equal(nodes.photo.src,'https://example.test/photo.jpg');
+assert.equal(nodes.prediction.textContent,'Feuille saine');
+assert.match(nodes.confidence.textContent,/99,61/);
+assert.equal(run(`validPhoto({...fixture,probabilities:[NaN,0,1]})`),false);
+assert.equal(run(`validPhoto({...fixture,url:'javascript:alert(1)'})`),false);
+assert.equal(/\p{Extended_Pictographic}/u.test(html+script),false,'No emojis');
+console.log('PotatoIoT cloud dashboard: calibration, offline controls, action completion, photo/result pairing, HTML IDs passed.');

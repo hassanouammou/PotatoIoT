@@ -2,6 +2,10 @@
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname,'../web/index.html'),'utf8');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+assert.equal(new Set(ids).size,ids.length,'duplicate HTML IDs');
+for(const match of html.matchAll(/el\('([^']+)'\)/g)) assert(ids.includes(match[1]),'missing HTML node '+match[1]);
+assert(!/\p{Extended_Pictographic}/u.test(html),'dashboard must not contain emojis');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/poll\(\);\s*$/, '');
 const nodes = new Map(), queue = [], requests = [], requestOptions = [];
 let urls = 0;
@@ -18,6 +22,25 @@ const status = data => ({ok:true,json:async()=>data});
 const photo = (version=1,boot=7) => ({ok:true,status:200,headers:{get:key=>String(key==='X-PotatoIoT-Version'?version:boot)},blob:async()=>({})});
 async function poll(...responses){queue.push(...responses); await vm.runInContext('poll()',context); assert.equal(queue.length,0);}
 (async()=>{
+  const soil = {available:true,raw:2250,digital:1,age_ms:10,samples:10,calibrated:false,dry:-1,wet:-1,saved:true,history:[[10000,3500],[5000,2250],[0,1000]]};
+  await poll(status({has_result:false,status:'waiting',soil}));
+  assert.equal(nodes.get('soilPercent').textContent,'—');
+  assert.match(nodes.get('soilCaption').textContent,/Calibration requise/);
+  assert.equal(nodes.get('rawValue').textContent,'2250 / 4095');
+  assert.equal(nodes.get('calibrateDry').disabled,false);
+  await poll(status({has_result:false,status:'waiting',soil:{...soil,calibrated:true,dry:3500,wet:1000},class_counts:[2,1,1],analysis_count:4,average_inference_ms:165.2}));
+  assert.equal(nodes.get('soilPercent').textContent,'50,0 %');
+  assert.equal(nodes.get('soilMean').textContent,'50,0 %');
+  assert.equal(nodes.get('soilMin').textContent,'0,0 %');
+  assert.equal(nodes.get('soilMax').textContent,'100,0 %');
+  assert.equal(nodes.get('distribution0').style.width,'50%');
+  assert.equal(nodes.get('averageInference').textContent,'165,2 ms');
+  assert.match(nodes.get('soilChart').innerHTML,/polyline/);
+  await poll(status({has_result:false,status:'waiting',soil:{...soil,age_ms:7000}}));
+  assert.equal(nodes.get('calibrateDry').disabled,true);
+  await poll(new Error('offline'));
+  assert.equal(nodes.get('connectionLabel').textContent,'S3 hors ligne');
+  assert.equal(nodes.get('calibrateWet').disabled,true);
   await poll(status({has_result:false,status:'waiting'})); assert.equal(urls,0);
   assert.match(nodes.get('countdown').textContent,/première photo/);
   await poll(status(result()),photo()); assert.equal(nodes.get('prediction').textContent,'Feuille saine');

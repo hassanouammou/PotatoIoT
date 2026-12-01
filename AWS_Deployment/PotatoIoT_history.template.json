@@ -1,0 +1,66 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "PotatoIoT device telemetry history; no public access or firmware changes.",
+  "Resources": {
+    "History": {
+      "Type": "AWS::DynamoDB::Table",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "TableName": "PotatoIoT-Telemetry",
+        "BillingMode": "PAY_PER_REQUEST",
+        "AttributeDefinitions": [
+          {"AttributeName": "device_id", "AttributeType": "S"},
+          {"AttributeName": "received_at_ms", "AttributeType": "N"}
+        ],
+        "KeySchema": [
+          {"AttributeName": "device_id", "KeyType": "HASH"},
+          {"AttributeName": "received_at_ms", "KeyType": "RANGE"}
+        ],
+        "TimeToLiveSpecification": {"AttributeName": "expires_at", "Enabled": true},
+        "Tags": [{"Key": "Project", "Value": "PotatoIoT"}]
+      }
+    },
+    "WriterRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [{
+            "Effect": "Allow",
+            "Principal": {"Service": "iot.amazonaws.com"},
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {"aws:SourceAccount": {"Ref": "AWS::AccountId"}},
+              "ArnEquals": {"aws:SourceArn": {"Fn::Sub": "arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:rule/PotatoIoT_TelemetryHistory"}}
+            }
+          }]
+        },
+        "Policies": [{
+          "PolicyName": "PotatoIoTWriteHistory",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [{"Effect": "Allow", "Action": "dynamodb:PutItem", "Resource": {"Fn::GetAtt": ["History", "Arn"]}}]
+          }
+        }]
+      }
+    },
+    "HistoryRule": {
+      "Type": "AWS::IoT::TopicRule",
+      "Properties": {
+        "RuleName": "PotatoIoT_TelemetryHistory",
+        "TopicRulePayload": {
+          "Description": "Store actual PotatoIoT-S3 telemetry with AWS receipt time and 30-day TTL.",
+          "AwsIotSqlVersion": "2016-03-23",
+          "Sql": "SELECT *, timestamp() AS received_at_ms, floor(timestamp() / 1000) + 2592000 AS expires_at FROM 'PotatoIoT/PotatoIoT-S3/telemetry' WHERE device_id = 'PotatoIoT-S3' AND source = 'esp32-s3'",
+          "RuleDisabled": false,
+          "Actions": [{"DynamoDBv2": {"RoleArn": {"Fn::GetAtt": ["WriterRole", "Arn"]}, "PutItem": {"TableName": {"Ref": "History"}}}}]
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "HistoryTable": {"Value": {"Ref": "History"}},
+    "HistoryRule": {"Value": {"Ref": "HistoryRule"}}
+  }
+}

@@ -4,6 +4,22 @@
 #include <limits>
 #include <iostream>
 int main() {
+  PotatoIoTWeb::SoilState soil;
+  assert(!soil.calibrated() && std::isnan(soil.percent(2048)));
+  soil.dry = 3500; soil.wet = 1000;
+  assert(soil.calibrated() && soil.percent(3500) == 0 && soil.percent(1000) == 100);
+  assert(soil.percent(2250) == 50 && soil.percent(4000) == 0 && soil.percent(0) == 100);
+  soil.dry = 1000; soil.wet = 3500;
+  assert(soil.percent(2250) == 50); // Support either sensor polarity.
+  soil.wet = 1030; assert(!soil.calibrated());
+  for (uint32_t i=0;i<75;++i) soil.sample(1000+i, i%2, i*5000);
+  assert(soil.count == 60 && soil.samples == 75 && soil.raw == 1074);
+  assert(soil.point(0).raw == 1015 && soil.point(59).raw == 1074);
+  soil.sample(1800,0,375000); assert(soil.count == 60 && soil.samples == 76);
+  soil.sample(1850,1,375999); assert(soil.point(59).raw == 1800 && soil.raw == 1850);
+  PotatoIoTWeb::SoilState rollover;
+  rollover.sample(10,0,UINT32_MAX-1000); rollover.sample(20,1,4500);
+  assert(rollover.count == 2 && rollover.point(1).raw == 20);
   uint8_t storage[8] = {}, destination[10];
   std::memset(destination, 0xA5, sizeof(destination));
   PotatoIoTWeb::DashboardState state(storage, sizeof(storage));

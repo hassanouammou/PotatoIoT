@@ -1,0 +1,13 @@
+{
+  "project": "PotatoIoT",
+  "region": "us-east-1",
+  "thing_name": "PotatoIoT-S3",
+  "client_id": "PotatoIoT-S3",
+  "policy_name": "PotatoIoT-S3-Policy",
+  "endpoint": "a2xxxevzer3ziq-ats.iot.us-east-1.amazonaws.com",
+  "telemetry_topic": "PotatoIoT/PotatoIoT-S3/telemetry",
+  "status_topic": "PotatoIoT/PotatoIoT-S3/status",
+  "commands_topic": "PotatoIoT/PotatoIoT-S3/commands",
+  "image_request_topic": "PotatoIoT/PotatoIoT-S3/image/request",
+  "image_upload_topic": "PotatoIoT/PotatoIoT-S3/image/upload"
+}

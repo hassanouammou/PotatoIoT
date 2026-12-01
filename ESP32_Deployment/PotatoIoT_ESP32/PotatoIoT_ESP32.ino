@@ -249,7 +249,7 @@ void setup() {
   const uint32_t serial_start = millis();
   while (!Serial && millis() - serial_start < 5000) { delay(10); }
   delay(200);
-  Serial.println("\nPotatoIoT V2 - ESP32-S3 CAM UART receiver + inference");
+  Serial.println("\nPotatoIoT V2 - ESP32-S3 Wi-Fi camera, soil monitoring and inference");
   Serial.printf("PotatoIoT flash: %u bytes; model: %u bytes\n",
       (unsigned)ESP.getFlashChipSize(), PotatoIoT_model_len);
   Serial.printf("PotatoIoT held-out image: %s\n", PotatoIoT_test_path);

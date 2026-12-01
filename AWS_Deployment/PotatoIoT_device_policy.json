@@ -1,0 +1,48 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "iot:Connect",
+      "Resource": "arn:aws:iot:us-east-1:214710144542:client/PotatoIoT-S3",
+      "Condition": {
+        "Bool": {"iot:Connection.Thing.IsAttached": "true"},
+        "ForAllValues:StringEquals": {"iot:ConnectAttributes": ["LastWill"]}
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:RetainPublish",
+      "Resource": [
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/telemetry",
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/status"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Publish",
+      "Resource": [
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/telemetry",
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/status",
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/images",
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/image/request"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Subscribe",
+      "Resource": [
+        "arn:aws:iot:us-east-1:214710144542:topicfilter/PotatoIoT/PotatoIoT-S3/commands",
+        "arn:aws:iot:us-east-1:214710144542:topicfilter/PotatoIoT/PotatoIoT-S3/image/upload"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iot:Receive",
+      "Resource": [
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/commands",
+        "arn:aws:iot:us-east-1:214710144542:topic/PotatoIoT/PotatoIoT-S3/image/upload"
+      ]
+    }
+  ]
+}

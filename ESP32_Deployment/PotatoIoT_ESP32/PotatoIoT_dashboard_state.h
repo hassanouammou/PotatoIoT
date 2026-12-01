@@ -7,6 +7,32 @@
 #include <cmath>
 
 namespace PotatoIoTWeb {
+// Fixed-size soil history: one averaged ADC sample each second, one point/5 s.
+// Percentages are a calibrated relative index, not volumetric water content.
+struct SoilPoint { uint32_t ms = 0; uint16_t raw = 0; };
+class SoilState {
+ public:
+  static constexpr size_t capacity = 60;
+  SoilPoint history[capacity] = {};
+  size_t count = 0, head = 0;
+  int raw = -1, digital = -1, dry = -1, wet = -1;
+  uint32_t updated = 0, samples = 0, lastHistory = 0;
+  bool calibrated() const { return dry >= 0 && wet >= 0 && std::abs(dry-wet) >= 64; }
+  float percent(int value) const {
+    if (!calibrated()) return NAN;
+    const float result = 100.0f * (value-dry) / float(wet-dry);
+    return result < 0 ? 0 : result > 100 ? 100 : result;
+  }
+  void sample(int value, int level, uint32_t now) {
+    raw = value; digital = level; updated = now; ++samples;
+    if (count == 0 || uint32_t(now-lastHistory) >= 5000) {
+      history[head] = {now, uint16_t(value)};
+      head = (head+1)%capacity; if (count < capacity) ++count;
+      lastHistory = now;
+    }
+  }
+  SoilPoint point(size_t i) const { return history[(head+capacity-count+i)%capacity]; }
+};
 enum class Activity { Waiting, Capturing, Receiving, Analyzing, Ready, Error };
 struct Snapshot {
   bool hasResult = false;

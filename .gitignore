@@ -22,3 +22,6 @@ __pycache__/
 /ESP32_Deployment/PotatoIoT_debug_session.json
 /ESP32_Deployment/*_build_info.json
 !/ESP32_Deployment/PotatoIoT_http_build_info.json
+
+# AWS device certificates and private keys stay on this machine.
+/AWS_Deployment/local/

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d32"><meta name="description" content="PotatoIoT : observations réelles du sol et analyse des feuilles par intelligence embarquée.">
+<title>PotatoIoT · Observatoire</title><link rel="stylesheet" href="dashboard.css">
+<style>body{font-size:16px}.muted,.kpi-caption,.sensor-line,.system-row,.banner,.caption,.chart-timeline,.soil-summary span,footer{font-size:14px}.eyebrow,.kpi-top,.metriclabel{font-size:12px}.button,.connection,.sidebar nav a{font-size:14px}.brand small,.nav-label,.device-label{font-size:10px}.cloud-note{font-size:14px;margin-top:16px}.photo img{object-fit:contain}.photo{background:#eaf0e7}.window-note{font-size:14px;color:var(--muted);margin-top:10px}.tiny-live{font-size:10px}</style>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="monogram">P<span>.</span></span><span>PotatoIoT<small>OBSERVATOIRE CONNECTÉ</small></span></a>
+<div class="nav-label">ESPACE DE CULTURE</div>
+<nav aria-label="Navigation principale"><a class="active" href="#overview">Vue d’ensemble</a><a href="#soil">Humidité du sol</a><a href="#vision">Analyse des feuilles</a><a href="#system">État du système</a></nav>
+<div class="sidebar-note"><strong>Du terrain à la donnée.</strong><p>Une vue commune sur vos feuilles et votre sol.</p><div class="device-label">POTATOIOT-S3 / CAM · AWS</div></div>
+</aside>
+<div class="workspace" id="overview">
+<header class="topbar"><div><span class="breadcrumb">Votre espace</span><span class="slash">/</span><strong>Vue d’ensemble</strong></div><span class="connection" id="connectionLabel">Connexion à AWS</span></header>
+<main>
+<section class="intro"><div><div class="eyebrow">OBSERVER. COMPRENDRE. CULTIVER.</div><h1>Votre culture, en direct<span>.</span></h1><p class="muted">Des mesures réelles, du terrain jusqu’au cloud.</p></div><button id="refresh" class="button secondary" type="button">Actualiser les données</button></section>
+<div class="banner" id="banner" role="status" aria-live="polite"><span class="dot"></span><span id="status">Chargement des dernières observations…</span></div>
+<section class="kpis" aria-label="Indicateurs">
+<article class="kpi featured"><div class="kpi-top">HUMIDITÉ DU SOL<span class="tiny-live">HW-080</span></div><div class="kpi-number" id="soilPercent">—</div><div class="kpi-caption" id="soilCaption">En attente du capteur</div><div class="moisture-track"><div id="soilFill"></div></div></article>
+<article class="kpi"><div class="kpi-top">PHOTOS ARCHIVÉES</div><div class="kpi-number" id="totalAnalyses">0</div><div class="kpi-caption">Fenêtre des 20 dernières photos</div></article>
+<article class="kpi"><div class="kpi-top">INFÉRENCE MOYENNE</div><div class="kpi-number small" id="averageInference">—</div><div class="kpi-caption">Sur les photos de cette fenêtre</div></article>
+<article class="kpi"><div class="kpi-top">ÉTAT DU S3</div><div class="kpi-number small" id="deviceState">En attente</div><div class="kpi-caption" id="deviceHint">Dernier message AWS</div></article>
+</section>
+<section class="soil-grid" id="soil">
+<article class="card chart-card"><div class="cardhead"><div><div class="eyebrow">LE SOL SOUS OBSERVATION</div><h2>Évolution de l’humidité</h2></div><span class="pill" id="chartUnit">Mesure brute</span></div>
+<div class="chart-summary"><strong id="soilReading">—</strong><span class="muted" id="soilReadingUnit">points ADC</span><span class="chart-freshness" id="soilFreshness">Aucune mesure</span></div>
+<div class="chart-container"><div class="chart-labels"><span id="axisTop">4095</span><span id="axisMid">2048</span><span>0</span></div><svg id="soilChart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Historique réel de l’humidité du sol"></svg></div>
+<div class="chart-timeline"><span id="historyRange">Historique AWS</span><span>Dernière réception</span></div>
+<div class="soil-summary"><div><span>Minimum</span><strong id="soilMin">—</strong></div><div><span>Moyenne</span><strong id="soilMean">—</strong></div><div><span>Maximum</span><strong id="soilMax">—</strong></div><div><span>Points affichés</span><strong id="soilSamples">0</strong></div></div></article>
+<article class="card calibration"><div class="eyebrow">CAPTEUR HW-080</div><h2>Le sol, sans détour.</h2><p class="muted">La sonde mesure la conductivité du sol. Le pourcentage est relatif aux références sèche et humide enregistrées sur le S3.</p>
+<div class="sensor-line"><span>Sortie analogique</span><strong id="rawValue">—</strong></div><div class="sensor-line"><span>Seuil matériel · GPIO5</span><strong id="digitalValue">—</strong></div><div class="sensor-line"><span>Calibration</span><strong id="calibrationState">—</strong></div>
+<p class="cloud-note muted">La calibration se fait sur le tableau de bord local du S3. Quand le circuit est éteint, ses dernières mesures restent consultables ici.</p></article>
+</section>
+<section class="vision-heading" id="vision"><div><div class="eyebrow">VISION EMBARQUÉE</div><h2>Une feuille. Une analyse.</h2></div><div class="actions"><button id="importButton" class="button secondary" type="button" disabled>Importer une image</button><button id="captureButton" class="button primary" type="button" disabled>Capturer maintenant</button><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden></div></section>
+<p id="actionMessage" class="actionmessage" role="status" aria-live="polite">Les actions sont disponibles lorsque le S3 est connecté.</p>
+<div class="grid">
+<section class="card photo-card"><div class="cardhead"><h2>Dernière observation archivée</h2><span class="pill" id="sequence">En attente</span></div><div class="photo"><div class="empty" id="empty"><div class="empty-frame"></div><strong>La prochaine feuille, ici.</strong><p>En attente de la première photo reçue par AWS.</p></div><img id="photo" alt="Photo réelle analysée par PotatoIoT" hidden></div><div class="caption"><span id="photoAge">Aucune photo pour le moment</span><span id="photoSize">JPEG</span></div></section>
+<section class="card"><div class="cardhead"><h2>Lecture de la feuille</h2><span class="pill">PotatoIoT V2 · INT8</span></div><div class="result"><div class="eyebrow">CLASSE PRÉDITE</div><div class="prediction" id="prediction">En attente d’une photo</div><p class="confidence"><strong id="confidence">—</strong><span>score du modèle</span></p><div class="scores">
+<div><div class="scoreline"><span>Feuille saine</span><span id="score0">—</span></div><div class="track"><div id="bar0" class="bar"></div></div></div>
+<div><div class="scoreline"><span>Alternariose</span><span id="score1">—</span></div><div class="track"><div id="bar1" class="bar early"></div></div></div>
+<div><div class="scoreline"><span>Mildiou</span><span id="score2">—</span></div><div class="track"><div id="bar2" class="bar late"></div></div></div></div>
+<div class="metrics"><div><div class="metriclabel">Inférence de cette photo</div><div class="metricvalue" id="inference">—</div></div><div><div class="metriclabel">Modèle sur le S3</div><div class="metricvalue">32,49 Kio</div></div></div></div></section>
+</div>
+<div class="countdown"><span>Prochaine photo estimée<small>Intervalle automatique d’environ 60 secondes</small></span><strong id="countdown">En attente</strong></div>
+<section class="bottom-grid" id="system"><article class="card distribution"><div class="eyebrow">LES 20 DERNIÈRES PHOTOS ARCHIVÉES</div><h2>Répartition des prédictions</h2><p class="muted">Ces comptes décrivent les sorties du modèle, pas une précision mesurée.</p>
+<div class="distribution-row"><span>Feuille saine</span><div class="track"><div id="distribution0" class="bar"></div></div><strong id="classCount0">0</strong></div>
+<div class="distribution-row"><span>Alternariose</span><div class="track"><div id="distribution1" class="bar early"></div></div><strong id="classCount1">0</strong></div>
+<div class="distribution-row"><span>Mildiou</span><div class="track"><div id="distribution2" class="bar late"></div></div><strong id="classCount2">0</strong></div></article>
+<article class="card system-card"><div class="eyebrow">ÉTAT DU SYSTÈME</div><h2>Le terrain reste connecté.</h2><div class="system-row"><span>Wi-Fi · signal reçu</span><strong id="wifiSignal">—</strong></div><div class="system-row"><span>Fonctionnement du S3</span><strong id="uptime">—</strong></div><div class="system-row"><span>Mémoire disponible</span><strong id="freeMemory">—</strong></div><div class="system-row"><span>Photos rejetées · démarrage</span><strong id="rejectedCount">—</strong></div></article></section>
+<footer><strong>PotatoIoT<span>.</span></strong><span>AWS · Accès public · Actualisation toutes les 5 secondes</span><span>Observer avant d’agir.</span></footer>
+</main></div><script src="config.js"></script><script src="dashboard.js"></script>
+</body></html>

@@ -1,6 +1,9 @@
 # PotatoIoT TinyML
 
 Current deployment: [CAM → S3 photo transfer over Wi-Fi](ESP32_Deployment/WIFI_CAMERA.md).
+Dashboard: [live soil moisture, calibration, camera images and statistics](ESP32_Deployment/SOIL_DASHBOARD.md).
+Public AWS dashboard: https://potatoiot.hassanouammou.com/.
+See [AWS deployment and custom domain](AWS_Deployment/PUBLIC_DASHBOARD.md) for photo storage, history, API and update commands.
 The CAM captures with Wi-Fi off, stops its sensor, then reconnects to send the JPEG.
 The S3 runs the existing INT8 model and serves the dashboard. UART transfer is disabled in the current sketches.
 
